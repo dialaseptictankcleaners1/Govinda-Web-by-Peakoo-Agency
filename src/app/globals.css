@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+:root {
+  --bg-dark: #0b0b0c;
+  --surface-dark: #17171a;
+  --surface-dark-2: #1f1f23;
+  --bg-light: #ffffff;
+  --surface-soft: #f6f6f7;
+  --tile-gray: #f4f4f6;
+  --ink-dark: #0b0b0c;
+  --ink-muted: #555760;
+  --ink-light: #f5f5f5;
+  --ink-light-muted: #a1a1aa;
+  --accent-gold: #eab308;
+  --accent-amber: #d97706;
+  --accent-cyan: #0284c7;
+  --accent-cyan-bright: #38bdf8;
+  --whatsapp: #25d366;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-light);
+    color: var(--ink-dark);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+.container-editorial {
+  width: min(1240px, 100% - 40px);
+  margin-inline: auto;
+}
+
+@media (min-width: 768px) {
+  .container-editorial {
+    width: min(1240px, 100% - 64px);
+  }
+}
+
+.eyebrow-light {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-amber);
+}
+
+.eyebrow-dark {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+}
+
+.heading-display {
+  letter-spacing: -0.03em;
+  line-height: 1.06;
+}
+
+/* Marquee ticker animation */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Scrolling vertical video reels marquee */
+@keyframes reels-marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-reels-marquee {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  backface-visibility: hidden;
+  animation: reels-marquee-scroll 48s linear infinite;
+}
+
+.animate-reels-marquee.reels-paused {
+  animation-play-state: paused;
+}
+
+/* Hide scrollbars cleanly for horizontal carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Smooth editorial scroll reveal */
+.reveal-base {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-base {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .animate-marquee {
+    animation: none;
+  }
+}
